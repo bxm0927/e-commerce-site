@@ -5,6 +5,7 @@
 <title>商品介绍</title>
 <link type="text/css" rel="stylesheet" href="style/reset.css">
 <link type="text/css" rel="stylesheet" href="style/main.css">
+<link type="text/css" rel="stylesheet" href="style/favorite.css">
 <!--[if IE 6]>
 <script type="text/javascript" src="js/DD_belatedPNG_0.0.8a-min.js"></script>
 <script type="text/javascript" src="js/ie6Fixpng.js"></script>
@@ -35,6 +36,10 @@
 			<div class="shopCar fr">
 				<span class="shopText fl">购物车</span>
 				<span class="shopNum fl">0</span>
+			</div>
+			<div class="favoriteCar fr">
+				<a href="我的收藏.html" class="favoriteLink">我的收藏</a>
+				<span class="favoriteNum fl">(<span class="favorite-count">0</span>)</span>
 			</div>
 		</div>
 	</div>
@@ -230,6 +235,8 @@
 					<a href="#" class="shopping_btn"></a>
 					<span class="line"></span>
 					<a href="#" class="buy_btn"></a>
+					<span class="line"></span>
+					<button class="favorite-btn favorite-btn-detail" data-product-id="p003">♡ 收藏</button>
 				</div>
 				<div class="notes">
 					注意：此商品可提供普通发票，不提供增值税发票。
@@ -405,5 +412,6 @@
 	<p>Copyright &copy; 2006 - 2014 慕课版权所有&nbsp;&nbsp;&nbsp;京ICP备09037834号&nbsp;&nbsp;&nbsp;京ICP证B1034-8373号&nbsp;&nbsp;&nbsp;某市公安局XX分局备案编号：123456789123</p>
 	<p class="web"><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a></p>
 </div>
+<script src="js/favorite.js"></script>
 </body>
 </html>

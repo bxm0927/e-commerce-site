@@ -5,6 +5,7 @@
 <title>首页</title>
 <link type="text/css" rel="stylesheet" href="style/reset.css">
 <link type="text/css" rel="stylesheet" href="style/main.css">
+<link type="text/css" rel="stylesheet" href="style/favorite.css">
 <!--[if IE 6]>
 <script type="text/javascript" src="js/DD_belatedPNG_0.0.8a-min.js"></script>
 <script type="text/javascript" src="js/ie6Fixpng.js"></script>
@@ -35,6 +36,10 @@
 			<div class="shopCar fr">
 				<span class="shopText fl">购物车</span>
 				<span class="shopNum fl">0</span>
+			</div>
+			<div class="favoriteCar fr">
+				<a href="我的收藏.html" class="favoriteLink">我的收藏</a>
+				<span class="favoriteNum fl">(<span class="favorite-count">0</span>)</span>
 			</div>
 		</div>
 	</div>
@@ -142,70 +147,78 @@
 	</div>
 	<div class="rightArea">
 		<div class="shopList_top clearfix">
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p001">
 				<div class="shop_img">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
+				<button class="favorite-btn" data-product-id="p001">♡ 收藏</button>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p002">
 				<div class="shop_img">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
+				<button class="favorite-btn" data-product-id="p002">♡ 收藏</button>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p004">
 				<div class="shop_img">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
-				<h3>HTC新渴望8系列</h3>
-				<p>1899元</p>
+				<h3>智能手表Pro</h3>
+				<p>599元</p>
+				<button class="favorite-btn" data-product-id="p004">♡ 收藏</button>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p005">
 				<div class="shop_img">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
-				<h3>HTC新渴望8系列</h3>
-				<p>1899元</p>
+				<h3>无线充电器</h3>
+				<p>89元</p>
+				<button class="favorite-btn" data-product-id="p005">♡ 收藏</button>
 			</div>
 		</div>
 		<div class="shopList_sm clearfix">
-			<div class="shopItem_sm">
+			<div class="shopItem_sm" data-product-id="p006">
 				<div class="shopItem_smImg">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<div class="shopItem_text">
-					<p>NFC技术一碰轻松配对！接触屏幕</p>
-					<h3>￥149.00	</h3>
+					<p>蓝牙音箱 立体声效果</p>
+					<h3>￥199.00</h3>
+					<button class="favorite-btn favorite-btn-sm" data-product-id="p006">♡ 收藏</button>
 				</div>
 			</div>
-			<div class="shopItem_sm">
+			<div class="shopItem_sm" data-product-id="p007">
 				<div class="shopItem_smImg">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<div class="shopItem_text">
-					<p>NFC技术一碰轻松配对！接触屏幕</p>
-					<h3>￥149.00	</h3>
+					<p>移动电源10000mAh大容量</p>
+					<h3>￥79.00</h3>
+					<button class="favorite-btn favorite-btn-sm" data-product-id="p007">♡ 收藏</button>
 				</div>
 			</div>
-			<div class="shopItem_sm">
+			<div class="shopItem_sm" data-product-id="p008">
 				<div class="shopItem_smImg">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<div class="shopItem_text">
-					<p>NFC技术一碰轻松配对！接触屏幕</p>
-					<h3>￥149.00	</h3>
+					<p>Type-C数据线 快充</p>
+					<h3>￥29.00</h3>
+					<button class="favorite-btn favorite-btn-sm" data-product-id="p008">♡ 收藏</button>
 				</div>
 			</div>
-			<div class="shopItem_sm">
+			<div class="shopItem_sm" data-product-id="p001">
 				<div class="shopItem_smImg">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<div class="shopItem_text">
-					<p>NFC技术一碰轻松配对！接触屏幕</p>
-					<h3>￥149.00	</h3>
+					<p>HTC新渴望8系列</p>
+					<h3>￥1899.00</h3>
+					<button class="favorite-btn favorite-btn-sm" data-product-id="p001">♡ 收藏</button>
 				</div>
 			</div>
 		</div>
@@ -229,70 +242,78 @@
 	</div>
 	<div class="rightArea">
 		<div class="shopList_top clearfix">
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p001">
 				<div class="shop_img">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
+				<button class="favorite-btn" data-product-id="p001">♡ 收藏</button>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p002">
 				<div class="shop_img">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
+				<button class="favorite-btn" data-product-id="p002">♡ 收藏</button>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p004">
 				<div class="shop_img">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
-				<h3>HTC新渴望8系列</h3>
-				<p>1899元</p>
+				<h3>智能手表Pro</h3>
+				<p>599元</p>
+				<button class="favorite-btn" data-product-id="p004">♡ 收藏</button>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p005">
 				<div class="shop_img">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
-				<h3>HTC新渴望8系列</h3>
-				<p>1899元</p>
+				<h3>无线充电器</h3>
+				<p>89元</p>
+				<button class="favorite-btn" data-product-id="p005">♡ 收藏</button>
 			</div>
 		</div>
 		<div class="shopList_sm clearfix">
-			<div class="shopItem_sm">
+			<div class="shopItem_sm" data-product-id="p006">
 				<div class="shopItem_smImg">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<div class="shopItem_text">
-					<p>NFC技术一碰轻松配对！接触屏幕</p>
-					<h3>￥149.00	</h3>
+					<p>蓝牙音箱 立体声效果</p>
+					<h3>￥199.00</h3>
+					<button class="favorite-btn favorite-btn-sm" data-product-id="p006">♡ 收藏</button>
 				</div>
 			</div>
-			<div class="shopItem_sm">
+			<div class="shopItem_sm" data-product-id="p007">
 				<div class="shopItem_smImg">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<div class="shopItem_text">
-					<p>NFC技术一碰轻松配对！接触屏幕</p>
-					<h3>￥149.00	</h3>
+					<p>移动电源10000mAh大容量</p>
+					<h3>￥79.00</h3>
+					<button class="favorite-btn favorite-btn-sm" data-product-id="p007">♡ 收藏</button>
 				</div>
 			</div>
-			<div class="shopItem_sm">
+			<div class="shopItem_sm" data-product-id="p008">
 				<div class="shopItem_smImg">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<div class="shopItem_text">
-					<p>NFC技术一碰轻松配对！接触屏幕</p>
-					<h3>￥149.00	</h3>
+					<p>Type-C数据线 快充</p>
+					<h3>￥29.00</h3>
+					<button class="favorite-btn favorite-btn-sm" data-product-id="p008">♡ 收藏</button>
 				</div>
 			</div>
-			<div class="shopItem_sm">
+			<div class="shopItem_sm" data-product-id="p001">
 				<div class="shopItem_smImg">
 					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<div class="shopItem_text">
-					<p>NFC技术一碰轻松配对！接触屏幕</p>
-					<h3>￥149.00	</h3>
+					<p>HTC新渴望8系列</p>
+					<h3>￥1899.00</h3>
+					<button class="favorite-btn favorite-btn-sm" data-product-id="p001">♡ 收藏</button>
 				</div>
 			</div>
 		</div>
@@ -304,5 +325,6 @@
 	<p>Copyright &copy; 2006 - 2014 慕课版权所有&nbsp;&nbsp;&nbsp;京ICP备09037834号&nbsp;&nbsp;&nbsp;京ICP证B1034-8373号&nbsp;&nbsp;&nbsp;某市公安局XX分局备案编号：123456789123</p>
 	<p class="web"><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a></p>
 </div>
+<script src="js/favorite.js"></script>
 </body>
 </html>

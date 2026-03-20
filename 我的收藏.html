@@ -1,0 +1,132 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>我的收藏</title>
+<link type="text/css" rel="stylesheet" href="style/reset.css">
+<link type="text/css" rel="stylesheet" href="style/main.css">
+<link type="text/css" rel="stylesheet" href="style/favorite.css">
+</head>
+
+<body class="grey">
+<div class="headerBar">
+	<div class="topBar">
+		<div class="comWidth">
+			<div class="leftArea">
+				<a href="#" class="collection">收藏慕课</a>
+			</div>
+			<div class="rightArea">
+				欢迎来到慕课网！<a href="#">[登录]</a><a href="#">[免费注册]</a>
+			</div>
+		</div>
+	</div>
+	<div class="logoBar">
+		<div class="comWidth">
+			<div class="logo fl">
+				<a href="index.html"><img src="images/logo.jpg" alt="慕课网"></a>
+			</div>
+			<div class="search_box fl">
+				<input type="text" class="search_text fl">
+				<input type="button" value="搜 索" class="search_btn fr">
+			</div>
+			<div class="shopCar fr">
+				<span class="shopText fl">购物车</span>
+				<span class="shopNum fl">0</span>
+			</div>
+			<div class="favoriteCar fr">
+				<a href="我的收藏.html" class="favoriteLink">我的收藏</a>
+				<span class="favoriteNum fl">(<span class="favorite-count">0</span>)</span>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="userPosition comWidth">
+	<strong><a href="index.html">首页</a></strong>
+	<span>&nbsp;&gt;&nbsp;</span>
+	<em>我的收藏</em>
+</div>
+<div class="comWidth">
+	<div class="favorite-page">
+		<h2 class="favorite-page-title">我的收藏</h2>
+		<div class="favorite-toolbar">
+			<span class="favorite-total">共 <em class="favorite-count">0</em> 件收藏商品</span>
+			<button class="clear-all-btn" id="clearAllBtn">清空收藏</button>
+		</div>
+		<div id="favoriteList" class="favorite-list">
+		</div>
+		<div id="emptyTip" class="empty-tip" style="display:none;">
+			<p>暂无收藏商品</p>
+			<a href="index.html" class="go-shopping">去逛逛</a>
+		</div>
+	</div>
+</div>
+<div class="hr_25"></div>
+<div class="footer">
+	<p><a href="#">慕课简介</a><i>|</i><a href="#">慕课公告</a><i>|</i> <a href="#">招纳贤士</a><i>|</i><a href="#">联系我们</a><i>|</i>客服热线：400-675-1234</p>
+	<p>Copyright &copy; 2006 - 2014 慕课版权所有&nbsp;&nbsp;&nbsp;京ICP备09037834号&nbsp;&nbsp;&nbsp;京ICP证B1034-8373号&nbsp;&nbsp;&nbsp;某市公安局XX分局备案编号：123456789123</p>
+	<p class="web"><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a></p>
+</div>
+<script src="js/favorite.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    renderFavoriteList();
+    document.getElementById('clearAllBtn').addEventListener('click', function() {
+        if (confirm('确定要清空所有收藏吗？')) {
+            localStorage.removeItem('favorite_products');
+            renderFavoriteList();
+            FavoriteManager.updateFavoriteCount();
+        }
+    });
+});
+
+function renderFavoriteList() {
+    var favorites = FavoriteManager.getFavorites();
+    var listContainer = document.getElementById('favoriteList');
+    var emptyTip = document.getElementById('emptyTip');
+    var countElements = document.querySelectorAll('.favorite-count');
+    
+    countElements.forEach(function(el) {
+        el.textContent = favorites.length;
+    });
+    
+    if (favorites.length === 0) {
+        listContainer.innerHTML = '';
+        emptyTip.style.display = 'block';
+        return;
+    }
+    
+    emptyTip.style.display = 'none';
+    var html = '';
+    favorites.forEach(function(item) {
+        html += '<div class="favorite-item" data-product-id="' + item.id + '">' +
+            '<div class="favorite-item-img">' +
+                '<a href="商品介绍.html"><img src="' + item.image + '" alt="' + item.name + '"></a>' +
+            '</div>' +
+            '<div class="favorite-item-info">' +
+                '<h3><a href="商品介绍.html">' + item.name + '</a></h3>' +
+                '<p class="favorite-item-price">￥' + item.price + '</p>' +
+            '</div>' +
+            '<div class="favorite-item-actions">' +
+                '<button class="remove-favorite-btn" data-product-id="' + item.id + '">取消收藏</button>' +
+            '</div>' +
+        '</div>';
+    });
+    listContainer.innerHTML = html;
+    
+    var removeButtons = document.querySelectorAll('.remove-favorite-btn');
+    removeButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var productId = this.getAttribute('data-product-id');
+            var item = this.closest('.favorite-item');
+            FavoriteManager.removeFavorite(productId);
+            item.style.opacity = '0';
+            setTimeout(function() {
+                renderFavoriteList();
+                FavoriteManager.updateFavoriteCount();
+            }, 300);
+        });
+    });
+}
+</script>
+</body>
+</html>
