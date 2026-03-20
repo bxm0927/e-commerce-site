@@ -19,7 +19,7 @@
 				<a href="#" class="collection">收藏慕课</a>
 			</div>
 			<div class="rightArea">
-				欢迎来到慕课网！<a href="#">[登录]</a><a href="#">[免费注册]</a>
+				欢迎来到慕课网！<a href="#">[登录]</a><a href="#">[免费注册]</a><a href="我的收藏.html">[我的收藏]</a>
 			</div>
 		</div>
 	</div>
@@ -230,6 +230,7 @@
 					<a href="#" class="shopping_btn"></a>
 					<span class="line"></span>
 					<a href="#" class="buy_btn"></a>
+					<button class="des_favorite_btn" id="desFavoriteBtn" data-product-id="">收藏商品</button>
 				</div>
 				<div class="notes">
 					注意：此商品可提供普通发票，不提供增值税发票。
@@ -405,5 +406,53 @@
 	<p>Copyright &copy; 2006 - 2014 慕课版权所有&nbsp;&nbsp;&nbsp;京ICP备09037834号&nbsp;&nbsp;&nbsp;京ICP证B1034-8373号&nbsp;&nbsp;&nbsp;某市公安局XX分局备案编号：123456789123</p>
 	<p class="web"><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a></p>
 </div>
+<script src="js/favorites.js"></script>
+<script>
+// 详情页收藏功能
+(function() {
+    // 从URL获取商品ID
+    function getProductIdFromUrl() {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get('id') || 'p001';
+    }
+
+    const productId = getProductIdFromUrl();
+    const favoriteBtn = document.getElementById('desFavoriteBtn');
+
+    // 设置商品ID
+    if (favoriteBtn) {
+        favoriteBtn.setAttribute('data-product-id', productId);
+
+        // 更新按钮状态
+        function updateButtonState() {
+            if (Favorites.isFavorited(productId)) {
+                favoriteBtn.classList.add('active');
+                favoriteBtn.textContent = '已收藏';
+            } else {
+                favoriteBtn.classList.remove('active');
+                favoriteBtn.textContent = '收藏商品';
+            }
+        }
+
+        // 绑定点击事件
+        favoriteBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const isNowFavorited = Favorites.toggle(productId);
+            if (isNowFavorited) {
+                favoriteBtn.classList.add('active');
+                favoriteBtn.textContent = '已收藏';
+                alert('已添加到收藏！');
+            } else {
+                favoriteBtn.classList.remove('active');
+                favoriteBtn.textContent = '收藏商品';
+                alert('已取消收藏！');
+            }
+        });
+
+        // 初始化按钮状态
+        updateButtonState();
+    }
+})();
+</script>
 </body>
 </html>
