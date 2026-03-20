@@ -19,7 +19,7 @@
 				<a href="#" class="collection">收藏慕课</a>
 			</div>
 			<div class="rightArea">
-				欢迎来到慕课网！<a href="#">[登录]</a><a href="#">[免费注册]</a>
+				欢迎来到慕课网！<a href="#">[登录]</a><a href="#">[免费注册]</a><a href="我的收藏.html">[我的收藏]</a>
 			</div>
 		</div>
 	</div>
@@ -142,30 +142,34 @@
 	</div>
 	<div class="rightArea">
 		<div class="shopList_top clearfix">
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p001">
+				<button class="favorite-btn" data-product-id="p001" title="收藏"></button>
 				<div class="shop_img">
-					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
+					<a href="商品介绍.html?id=p001"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p002">
+				<button class="favorite-btn" data-product-id="p002" title="收藏"></button>
 				<div class="shop_img">
-					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
+					<a href="商品介绍.html?id=p002"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p003">
+				<button class="favorite-btn" data-product-id="p003" title="收藏"></button>
 				<div class="shop_img">
-					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
+					<a href="商品介绍.html?id=p003"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p004">
+				<button class="favorite-btn" data-product-id="p004" title="收藏"></button>
 				<div class="shop_img">
-					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
+					<a href="商品介绍.html?id=p004"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
@@ -229,30 +233,34 @@
 	</div>
 	<div class="rightArea">
 		<div class="shopList_top clearfix">
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p005">
+				<button class="favorite-btn" data-product-id="p005" title="收藏"></button>
 				<div class="shop_img">
-					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
+					<a href="商品介绍.html?id=p005"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p006">
+				<button class="favorite-btn" data-product-id="p006" title="收藏"></button>
 				<div class="shop_img">
-					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
+					<a href="商品介绍.html?id=p006"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p007">
+				<button class="favorite-btn" data-product-id="p007" title="收藏"></button>
 				<div class="shop_img">
-					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
+					<a href="商品介绍.html?id=p007"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
 			</div>
-			<div class="shop_item">
+			<div class="shop_item" data-product-id="p008">
+				<button class="favorite-btn" data-product-id="p008" title="收藏"></button>
 				<div class="shop_img">
-					<a href="#"><img src="images/shopImg.jpg" alt=""></a>
+					<a href="商品介绍.html?id=p008"><img src="images/shopImg.jpg" alt=""></a>
 				</div>
 				<h3>HTC新渴望8系列</h3>
 				<p>1899元</p>
@@ -304,5 +312,51 @@
 	<p>Copyright &copy; 2006 - 2014 慕课版权所有&nbsp;&nbsp;&nbsp;京ICP备09037834号&nbsp;&nbsp;&nbsp;京ICP证B1034-8373号&nbsp;&nbsp;&nbsp;某市公安局XX分局备案编号：123456789123</p>
 	<p class="web"><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a></p>
 </div>
+<script src="js/favorites.js"></script>
+<script>
+// 初始化收藏按钮状态
+(function() {
+    // 页面加载时更新所有收藏按钮状态
+    function updateFavoriteButtons() {
+        const buttons = document.querySelectorAll('.favorite-btn');
+        buttons.forEach(function(btn) {
+            const productId = btn.getAttribute('data-product-id');
+            if (Favorites.isFavorited(productId)) {
+                btn.classList.add('active');
+                btn.title = '取消收藏';
+            } else {
+                btn.classList.remove('active');
+                btn.title = '收藏';
+            }
+        });
+    }
+
+    // 绑定收藏按钮点击事件
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('favorite-btn')) {
+            e.preventDefault();
+            e.stopPropagation();
+            const productId = e.target.getAttribute('data-product-id');
+            const isNowFavorited = Favorites.toggle(productId);
+            if (isNowFavorited) {
+                e.target.classList.add('active');
+                e.target.title = '取消收藏';
+                alert('已添加到收藏！');
+            } else {
+                e.target.classList.remove('active');
+                e.target.title = '收藏';
+                alert('已取消收藏！');
+            }
+        }
+    });
+
+    // 页面加载完成后初始化
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updateFavoriteButtons);
+    } else {
+        updateFavoriteButtons();
+    }
+})();
+</script>
 </body>
 </html>

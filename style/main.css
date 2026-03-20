@@ -93,6 +93,12 @@
 .shop_img img{width:100%; height:218px; display:block;}
 .shop_item h3{font-size:16px;}
 .shop_item p{font-size:14px; color:#FF7300; line-height:21px;}
+/*收藏按钮样式*/
+.favorite-btn{position:absolute; top:8px; right:8px; width:32px; height:32px; border:none; background:url(../images/icon/collection.jpg) center center no-repeat; background-size:20px 20px; background-color:#FFF; border-radius:50%; cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,0.2); transition:all 0.3s ease; z-index:10;}
+.favorite-btn:hover{transform:scale(1.1); background-color:#FFF5F5;}
+.favorite-btn.active{background:url(../images/icon/collection.jpg) center center no-repeat; background-size:20px 20px; background-color:#FF4444;}
+.favorite-btn.active:hover{background-color:#FF6666;}
+.shop_item{position:relative;}
 /*商品列表-小*/
 .shopItem_sm{width:202px; border-right:#999 solid 1px; height:110px; padding-top:6px; float:left;}
 .shopItem_smImg{width:95px; height:95px; text-align:center; float:left;}
@@ -238,6 +244,11 @@
 .shopping_btn,.buy_btn{display:inline-block; width:184px; height:48px; background:url(../images/icon/buy_btn.jpg) left top no-repeat;}
 .line{width:1px; height:90px; overflow:hidden; background-color:#CCC; display:inline-block; margin:0 40px;}
 .line,.shopping_btn,.buy_btn{vertical-align:middle;}
+/*详情页收藏按钮*/
+.des_favorite_btn{display:inline-block; padding:10px 25px; border:2px solid #FF4444; color:#FF4444; background-color:#FFF; font-size:14px; cursor:pointer; border-radius:4px; margin-left:15px; vertical-align:middle; transition:all 0.3s ease;}
+.des_favorite_btn:hover{background-color:#FF4444; color:#FFF;}
+.des_favorite_btn.active{background-color:#FF4444; color:#FFF;}
+.des_favorite_btn.active:hover{background-color:#FF6666; border-color:#FF6666;}
 .notes{color:#CCC; text-indent:17px;} 
 /*产品介绍*/
 .des_info .leftArea{width:190px;}

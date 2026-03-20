@@ -1,0 +1,241 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>我的收藏</title>
+<link type="text/css" rel="stylesheet" href="style/reset.css">
+<link type="text/css" rel="stylesheet" href="style/main.css">
+<style>
+/* 我的收藏页面专用样式 */
+.favorites-page{padding:20px 0;}
+.favorites-title{font-size:24px; color:#333; margin-bottom:20px; padding-bottom:15px; border-bottom:2px solid #1D7AD9;}
+.favorites-title span{font-size:14px; color:#666; margin-left:10px;}
+.favorites-empty{text-align:center; padding:80px 0; color:#999;}
+.favorites-empty p{font-size:16px; margin-top:20px;}
+.favorites-empty a{color:#1D7AD9; text-decoration:underline;}
+.favorites-list{display:flex; flex-wrap:wrap; margin:0 -10px;}
+.favorite-item{width:25%; padding:10px; box-sizing:border-box;}
+.favorite-card{border:1px solid #E5E5E5; background:#FFF; padding:15px; position:relative; transition:all 0.3s ease;}
+.favorite-card:hover{box-shadow:0 2px 10px rgba(0,0,0,0.1); border-color:#1D7AD9;}
+.favorite-img{width:100%; height:180px; object-fit:cover; margin-bottom:10px;}
+.favorite-name{font-size:14px; color:#333; line-height:20px; height:40px; overflow:hidden; margin-bottom:8px;}
+.favorite-price{font-size:18px; color:#FF4444; font-weight:bold; margin-bottom:10px;}
+.favorite-actions{display:flex; gap:10px;}
+.favorite-actions a{flex:1; text-align:center; padding:8px 0; border-radius:3px; font-size:13px; transition:all 0.3s ease;}
+.btn-view{background:#1D7AD9; color:#FFF;}
+.btn-view:hover{background:#1369C0;}
+.btn-remove{background:#F5F5F5; color:#666; border:1px solid #DDD;}
+.btn-remove:hover{background:#FF4444; color:#FFF; border-color:#FF4444;}
+.favorite-remove{position:absolute; top:10px; right:10px; width:28px; height:28px; background:#FFF; border:1px solid #DDD; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:18px; color:#999; transition:all 0.3s ease;}
+.favorite-remove:hover{background:#FF4444; color:#FFF; border-color:#FF4444;}
+.clear-all-btn{float:right; padding:8px 20px; background:#FFF; border:1px solid #FF4444; color:#FF4444; cursor:pointer; border-radius:3px; transition:all 0.3s ease;}
+.clear-all-btn:hover{background:#FF4444; color:#FFF;}
+</style>
+<!--[if IE 6]>
+<script type="text/javascript" src="js/DD_belatedPNG_0.0.8a-min.js"></script>
+<script type="text/javascript" src="js/ie6Fixpng.js"></script>
+<![endif]-->
+</head>
+
+<body class="grey">
+<div class="headerBar">
+	<div class="topBar">
+		<div class="comWidth">
+			<div class="leftArea">
+				<a href="#" class="collection">收藏慕课</a>
+			</div>
+			<div class="rightArea">
+				欢迎来到慕课网！<a href="#">[登录]</a><a href="#">[免费注册]</a>
+			</div>
+		</div>
+	</div>
+	<div class="logoBar">
+		<div class="comWidth">
+			<div class="logo fl">
+				<a href="index.html"><img src="images/logo.jpg" alt="慕课网"></a>
+			</div>
+			<div class="search_box fl">
+				<input type="text" class="search_text fl">
+				<input type="button" value="搜 索" class="search_btn fr">
+			</div>
+			<div class="shopCar fr">
+				<span class="shopText fl">购物车</span>
+				<span class="shopNum fl">0</span>
+			</div>
+		</div>
+	</div>
+	<div class="navBox">
+		<div class="comWidth clearfix">
+			<div class="shopClass fl">
+				<h3>全部商品分类<i class="shopClass_icon"></i></h3>
+			</div>
+			<ul class="nav fl">
+				<li><a href="index.html">数码城</a></li>
+				<li><a href="#">天黑黑</a></li>
+				<li><a href="#">团购</a></li>
+				<li><a href="#">发现</a></li>
+				<li><a href="#">二手特卖</a></li>
+				<li><a href="#">名品会</a></li>
+			</ul>
+		</div>
+	</div>
+</div>
+
+<div class="userPosition comWidth">
+	<strong><a href="index.html">首页</a></strong>
+	<span>&nbsp;&gt;&nbsp;</span>
+	<em>我的收藏</em>
+</div>
+
+<div class="favorites-page comWidth">
+	<h2 class="favorites-title">
+		我的收藏
+		<span id="favCount">(0件商品)</span>
+		<button class="clear-all-btn" id="clearAllBtn" style="display:none;">清空收藏</button>
+	</h2>
+	
+	<div id="favoritesContainer">
+		<!-- 收藏列表将在这里动态生成 -->
+	</div>
+</div>
+
+<div class="hr_25"></div>
+<div class="footer">
+	<p><a href="#">慕课简介</a><i>|</i><a href="#">慕课公告</a><i>|</i> <a href="#">招纳贤士</a><i>|</i><a href="#">联系我们</a><i>|</i>客服热线：400-675-1234</p>
+	<p>Copyright &copy; 2006 - 2014 慕课版权所有&nbsp;&nbsp;&nbsp;京ICP备09037834号&nbsp;&nbsp;&nbsp;京ICP证B1034-8373号&nbsp;&nbsp;&nbsp;某市公安局XX分局备案编号：123456789123</p>
+	<p class="web"><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a></p>
+</div>
+
+<script src="js/favorites.js"></script>
+<script>
+// 商品数据（实际项目中可以从后端获取）
+const productsData = {
+    // 首页商品
+    'p001': { name: 'HTC新渴望8系列', price: '1899元', img: 'images/shopImg.jpg' },
+    'p002': { name: 'HTC新渴望8系列', price: '1899元', img: 'images/shopImg.jpg' },
+    'p003': { name: 'HTC新渴望8系列', price: '1899元', img: 'images/shopImg.jpg' },
+    'p004': { name: 'HTC新渴望8系列', price: '1899元', img: 'images/shopImg.jpg' },
+    'p005': { name: 'HTC新渴望8系列', price: '1899元', img: 'images/shopImg.jpg' },
+    'p006': { name: 'HTC新渴望8系列', price: '1899元', img: 'images/shopImg.jpg' },
+    'p007': { name: 'HTC新渴望8系列', price: '1899元', img: 'images/shopImg.jpg' },
+    'p008': { name: 'HTC新渴望8系列', price: '1899元', img: 'images/shopImg.jpg' },
+    // 筛选页商品
+    's001': { name: '智能手机 S1', price: '888元', img: 'images/shopImg.jpg' },
+    's002': { name: '智能手机 S2', price: '888元', img: 'images/shopImg.jpg' },
+    's003': { name: '智能手机 S3', price: '888元', img: 'images/shopImg.jpg' },
+    's004': { name: '智能手机 S4', price: '888元', img: 'images/shopImg.jpg' },
+    's005': { name: '智能手机 S5', price: '888元', img: 'images/shopImg.jpg' },
+    's006': { name: '智能手机 S6', price: '888元', img: 'images/shopImg.jpg' },
+    's007': { name: '智能手机 S7', price: '888元', img: 'images/shopImg.jpg' },
+    's008': { name: '智能手机 S8', price: '888元', img: 'images/shopImg.jpg' },
+    's009': { name: '智能手机 S9', price: '888元', img: 'images/shopImg.jpg' },
+    's010': { name: '智能手机 S10', price: '888元', img: 'images/shopImg.jpg' },
+    's011': { name: '智能手机 S11', price: '888元', img: 'images/shopImg.jpg' },
+    's012': { name: '智能手机 S12', price: '888元', img: 'images/shopImg.jpg' },
+    // 产品分类页商品
+    'c001': { name: '数码相机 C1', price: '888元', img: 'images/shopImg.jpg' },
+    'c002': { name: '数码相机 C2', price: '888元', img: 'images/shopImg.jpg' },
+    'c003': { name: '数码相机 C3', price: '888元', img: 'images/shopImg.jpg' },
+    'c004': { name: '数码相机 C4', price: '888元', img: 'images/shopImg.jpg' },
+    'c005': { name: '数码相机 C5', price: '888元', img: 'images/shopImg.jpg' },
+    'c006': { name: '数码相机 C6', price: '888元', img: 'images/shopImg.jpg' },
+    'c007': { name: '数码相机 C7', price: '888元', img: 'images/shopImg.jpg' },
+    'c008': { name: '数码相机 C8', price: '888元', img: 'images/shopImg.jpg' },
+    'c009': { name: '数码相机 C9', price: '888元', img: 'images/shopImg.jpg' },
+    'c010': { name: '数码相机 C10', price: '888元', img: 'images/shopImg.jpg' },
+    'c011': { name: '数码相机 C11', price: '888元', img: 'images/shopImg.jpg' },
+    'c012': { name: '数码相机 C12', price: '888元', img: 'images/shopImg.jpg' },
+    'c013': { name: '数码相机 C13', price: '888元', img: 'images/shopImg.jpg' },
+    'c014': { name: '数码相机 C14', price: '888元', img: 'images/shopImg.jpg' },
+    'c015': { name: '数码相机 C15', price: '888元', img: 'images/shopImg.jpg' },
+    'c016': { name: '数码相机 C16', price: '888元', img: 'images/shopImg.jpg' }
+};
+
+// 获取默认商品信息
+function getProductInfo(productId) {
+    return productsData[productId] || { 
+        name: '商品 ' + productId, 
+        price: '价格面议', 
+        img: 'images/shopImg.jpg' 
+    };
+}
+
+// 渲染收藏列表
+function renderFavorites() {
+    const container = document.getElementById('favoritesContainer');
+    const favCount = document.getElementById('favCount');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const favorites = Favorites.get();
+    
+    // 更新数量显示
+    favCount.textContent = '(' + favorites.length + '件商品)';
+    
+    if (favorites.length === 0) {
+        // 显示空状态
+        container.innerHTML = `
+            <div class="favorites-empty">
+                <p>您还没有收藏任何商品</p>
+                <p><a href="index.html">去逛逛 &gt;&gt;</a></p>
+            </div>
+        `;
+        clearAllBtn.style.display = 'none';
+    } else {
+        // 显示收藏列表
+        clearAllBtn.style.display = 'inline-block';
+        let html = '<div class="favorites-list">';
+        
+        favorites.forEach(function(productId) {
+            const product = getProductInfo(productId);
+            html += `
+                <div class="favorite-item" data-product-id="${productId}">
+                    <div class="favorite-card">
+                        <button class="favorite-remove" data-product-id="${productId}" title="取消收藏">×</button>
+                        <a href="商品介绍.html?id=${productId}">
+                            <img src="${product.img}" alt="${product.name}" class="favorite-img">
+                        </a>
+                        <p class="favorite-name">${product.name}</p>
+                        <p class="favorite-price">${product.price}</p>
+                        <div class="favorite-actions">
+                            <a href="商品介绍.html?id=${productId}" class="btn-view">查看详情</a>
+                            <a href="javascript:void(0);" class="btn-remove" data-product-id="${productId}">取消收藏</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        html += '</div>';
+        container.innerHTML = html;
+    }
+}
+
+// 绑定事件
+document.addEventListener('DOMContentLoaded', function() {
+    // 渲染收藏列表
+    renderFavorites();
+    
+    // 清空所有收藏
+    document.getElementById('clearAllBtn').addEventListener('click', function() {
+        if (confirm('确定要清空所有收藏吗？')) {
+            Favorites.clear();
+            renderFavorites();
+            alert('已清空所有收藏！');
+        }
+    });
+    
+    // 取消收藏（事件委托）
+    document.getElementById('favoritesContainer').addEventListener('click', function(e) {
+        // 点击删除按钮
+        if (e.target.classList.contains('favorite-remove') || e.target.classList.contains('btn-remove')) {
+            e.preventDefault();
+            const productId = e.target.getAttribute('data-product-id');
+            if (confirm('确定要取消收藏该商品吗？')) {
+                Favorites.remove(productId);
+                renderFavorites();
+            }
+        }
+    });
+});
+</script>
+</body>
+</html>
