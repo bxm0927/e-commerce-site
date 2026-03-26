@@ -5,6 +5,7 @@
 <title>商品介绍</title>
 <link type="text/css" rel="stylesheet" href="style/reset.css">
 <link type="text/css" rel="stylesheet" href="style/main.css">
+<link type="text/css" rel="stylesheet" href="style/favorite.css">
 <!--[if IE 6]>
 <script type="text/javascript" src="js/DD_belatedPNG_0.0.8a-min.js"></script>
 <script type="text/javascript" src="js/ie6Fixpng.js"></script>
@@ -19,7 +20,7 @@
 				<a href="#" class="collection">收藏慕课</a>
 			</div>
 			<div class="rightArea">
-				欢迎来到慕课网！<a href="#">[登录]</a><a href="#">[免费注册]</a>
+				欢迎来到慕课网！<a href="#">[登录]</a><a href="#">[免费注册]</a> | <a href="我的收藏.html" class="fav-link">我的收藏(<span class="fav-count">0</span>)</a>
 			</div>
 		</div>
 	</div>
@@ -230,6 +231,8 @@
 					<a href="#" class="shopping_btn"></a>
 					<span class="line"></span>
 					<a href="#" class="buy_btn"></a>
+					<span class="line"></span>
+					<button class="fav-btn-detail" id="detail-fav-btn" data-id="p003"><span class="fav-icon">♥</span><span class="fav-text">收藏商品</span></button>
 				</div>
 				<div class="notes">
 					注意：此商品可提供普通发票，不提供增值税发票。
@@ -405,5 +408,43 @@
 	<p>Copyright &copy; 2006 - 2014 慕课版权所有&nbsp;&nbsp;&nbsp;京ICP备09037834号&nbsp;&nbsp;&nbsp;京ICP证B1034-8373号&nbsp;&nbsp;&nbsp;某市公安局XX分局备案编号：123456789123</p>
 	<p class="web"><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a></p>
 </div>
+<script type="text/javascript" src="js/favorite.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    var detailBtn = document.getElementById('detail-fav-btn');
+    if (detailBtn) {
+        var productId = detailBtn.getAttribute('data-id');
+        var product = ProductData.getProduct(productId);
+        if (!product) {
+            product = {
+                id: productId,
+                name: document.querySelector('.des_content_tit')?.textContent?.trim() || '商品',
+                price: document.querySelector('.des_money')?.textContent?.replace(/[^\d.]/g, '') || '0',
+                image: document.querySelector('.description_imgs .big img')?.src || 'images/shopImg.jpg'
+            };
+        }
+        
+        if (FavoriteManager.isFavorite(productId)) {
+            detailBtn.classList.add('fav-active');
+            detailBtn.querySelector('.fav-text').textContent = '已收藏';
+        }
+        
+        detailBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            var isNowFav = FavoriteManager.toggleFavorite(product);
+            if (isNowFav) {
+                detailBtn.classList.add('fav-active');
+                detailBtn.querySelector('.fav-text').textContent = '已收藏';
+                showToast('收藏成功！');
+            } else {
+                detailBtn.classList.remove('fav-active');
+                detailBtn.querySelector('.fav-text').textContent = '收藏商品';
+                showToast('已取消收藏');
+            }
+            updateFavoriteCount();
+        });
+    }
+});
+</script>
 </body>
 </html>
