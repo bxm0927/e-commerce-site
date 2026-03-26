@@ -1,0 +1,368 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>我的收藏</title>
+<link type="text/css" rel="stylesheet" href="style/reset.css">
+<link type="text/css" rel="stylesheet" href="style/main.css">
+<style>
+/* 收藏页面专用样式 */
+.favorites-page {
+    background-color: #F0F0F0;
+    min-height: 600px;
+    padding: 20px 0;
+}
+
+.favorites-container {
+    background-color: #FFF;
+    border: #CCC solid 1px;
+    padding: 20px;
+}
+
+.favorites-title {
+    font: 18px/40px "Microsoft YaHei", "微软雅黑";
+    border-bottom: #096DBA solid 2px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.favorites-title span {
+    color: #999;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+.favorites-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -10px;
+}
+
+.favorite-item {
+    width: 220px;
+    margin: 10px;
+    border: #E5E5E5 solid 1px;
+    padding: 10px;
+    background-color: #FFF;
+    position: relative;
+    transition: box-shadow 0.3s;
+}
+
+.favorite-item:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.favorite-item .item-img {
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.favorite-item .item-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.favorite-item .item-name {
+    font-size: 14px;
+    line-height: 20px;
+    height: 40px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.favorite-item .item-name a {
+    color: #333;
+}
+
+.favorite-item .item-name a:hover {
+    color: #E4393C;
+    text-decoration: underline;
+}
+
+.favorite-item .item-price {
+    font: bold 16px/24px Verdana;
+    color: #E4393C;
+    margin-bottom: 10px;
+}
+
+.favorite-item .item-actions {
+    display: flex;
+    justify-content: space-between;
+}
+
+.favorite-item .btn-view,
+.favorite-item .btn-remove {
+    padding: 6px 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.3s;
+}
+
+.favorite-item .btn-view {
+    background-color: #FF8C00;
+    color: #FFF;
+}
+
+.favorite-item .btn-view:hover {
+    background-color: #E67E00;
+}
+
+.favorite-item .btn-remove {
+    background-color: #F5F5F5;
+    color: #666;
+    border: #CCC solid 1px;
+}
+
+.favorite-item .btn-remove:hover {
+    background-color: #E4393C;
+    color: #FFF;
+    border-color: #E4393C;
+}
+
+.empty-favorites {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.empty-favorites .empty-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.empty-favorites p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.empty-favorites .btn-go-shop {
+    display: inline-block;
+    padding: 10px 30px;
+    background-color: #FF8C00;
+    color: #FFF;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.empty-favorites .btn-go-shop:hover {
+    background-color: #E67E00;
+}
+
+/* 收藏按钮样式 */
+.favorite-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: rgba(255,255,255,0.9);
+    border: #DDD solid 1px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #666;
+    z-index: 10;
+}
+
+.favorite-btn:hover {
+    background-color: #FFF;
+    border-color: #E4393C;
+    color: #E4393C;
+}
+
+.favorite-btn.favorited {
+    color: #E4393C;
+    border-color: #E4393C;
+}
+
+/* 详情页收藏按钮样式 */
+.des_favorite {
+    margin: 15px 0;
+    text-align: center;
+}
+
+.detail-favorite-btn {
+    padding: 10px 30px;
+    background-color: #FFF;
+    border: #CCC solid 1px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #666;
+    transition: all 0.3s;
+}
+
+.detail-favorite-btn:hover {
+    border-color: #E4393C;
+    color: #E4393C;
+}
+
+.detail-favorite-btn.favorited {
+    background-color: #E4393C;
+    border-color: #E4393C;
+    color: #FFF;
+}
+
+.detail-favorite-btn .heart-icon {
+    margin-right: 5px;
+}
+</style>
+<!--[if IE 6]>
+<script type="text/javascript" src="js/DD_belatedPNG_0.0.8a-min.js"></script>
+<script type="text/javascript" src="js/ie6Fixpng.js"></script>
+<![endif]-->
+</head>
+
+<body class="grey">
+<div class="headerBar">
+    <div class="topBar">
+        <div class="comWidth">
+            <div class="leftArea">
+                <a href="#" class="collection">收藏慕课</a>
+            </div>
+            <div class="rightArea">
+                欢迎来到慕课网！<a href="#">[登录]</a><a href="#">[免费注册]</a><a href="我的收藏.html">[我的收藏]</a>
+            </div>
+        </div>
+    </div>
+    <div class="logoBar">
+        <div class="comWidth">
+            <div class="logo fl">
+                <a href="index.html"><img src="images/logo.jpg" alt="慕课网"></a>
+            </div>
+            <div class="search_box fl">
+                <input type="text" class="search_text fl">
+                <input type="button" value="搜 索" class="search_btn fr">
+            </div>
+            <div class="shopCar fr">
+                <span class="shopText fl">购物车</span>
+                <span class="shopNum fl">0</span>
+            </div>
+        </div>
+    </div>
+    <div class="navBox">
+        <div class="comWidth clearfix">
+            <div class="shopClass fl">
+                <h3>全部商品分类<i class="shopClass_icon"></i></h3>
+                <div class="shopClass_show hide">
+                    <dl class="shopClass_item">
+                        <dt><a href="#" class="b">手机</a> <a href="#" class="b">数码</a> <a href="#" class="aLink">合约机</a></dt>
+                        <dd><a href="#">荣耀3X</a> <a href="#">单反</a> <a href="#">智能设备</a></dd>
+                    </dl>
+                    <dl class="shopClass_item">
+                        <dt><a href="#" class="b">手机</a> <a href="#" class="b">数码</a> <a href="#" class="aLink">合约机</a></dt>
+                        <dd><a href="#">荣耀3X</a> <a href="#">单反</a> <a href="#">智能设备</a></dd>
+                    </dl>
+                    <dl class="shopClass_item">
+                        <dt><a href="#" class="b">手机</a> <a href="#" class="b">数码</a> <a href="#" class="aLink">合约机</a></dt>
+                        <dd><a href="#">荣耀3X</a> <a href="#">单反</a> <a href="#">智能设备</a></dd>
+                    </dl>
+                    <dl class="shopClass_item">
+                        <dt><a href="#" class="b">手机</a> <a href="#" class="b">数码</a> <a href="#" class="aLink">合约机</a></dt>
+                        <dd><a href="#">荣耀3X</a> <a href="#">单反</a> <a href="#">智能设备</a></dd>
+                    </dl>
+                    <dl class="shopClass_item">
+                        <dt><a href="#" class="b">手机</a> <a href="#" class="b">数码</a> <a href="#" class="aLink">合约机</a></dt>
+                        <dd><a href="#">荣耀3X</a> <a href="#">单反</a> <a href="#">智能设备</a></dd>
+                    </dl>
+                </div>
+            </div>
+            <ul class="nav fl">
+                <li><a href="index.html">数码城</a></li>
+                <li><a href="#">天黑黑</a></li>
+                <li><a href="#">团购</a></li>
+                <li><a href="#">发现</a></li>
+                <li><a href="#">二手特卖</a></li>
+                <li><a href="#">名品会</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="favorites-page">
+    <div class="comWidth">
+        <div class="userPosition">
+            <strong><a href="index.html">首页</a></strong>
+            <span>&nbsp;&gt;&nbsp;</span>
+            <em>我的收藏</em>
+        </div>
+        
+        <div class="favorites-container">
+            <h2 class="favorites-title">我的收藏<span id="favCount">(0件商品)</span></h2>
+            <div id="favoritesList" class="favorites-list">
+                <!-- 收藏列表将在这里动态生成 -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="hr_25"></div>
+<div class="footer">
+    <p><a href="#">慕课简介</a><i>|</i><a href="#">慕课公告</a><i>|</i> <a href="#">招纳贤士</a><i>|</i><a href="#">联系我们</a><i>|</i>客服热线：400-675-1234</p>
+    <p>Copyright &copy; 2006 - 2014 慕课版权所有&nbsp;&nbsp;&nbsp;京ICP备09037834号&nbsp;&nbsp;&nbsp;京ICP证B1034-8373号&nbsp;&nbsp;&nbsp;某市公安局XX分局备案编号：123456789123</p>
+    <p class="web"><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a></p>
+</div>
+
+<script src="js/favorites.js"></script>
+<script>
+// 我的收藏页面逻辑
+document.addEventListener('DOMContentLoaded', function() {
+    renderFavorites();
+    
+    // 监听收藏变化事件
+    window.addEventListener('favoriteChanged', function() {
+        renderFavorites();
+    });
+});
+
+function renderFavorites() {
+    var favorites = window.Favorites ? window.Favorites.getFavorites() : [];
+    var container = document.getElementById('favoritesList');
+    var countSpan = document.getElementById('favCount');
+    
+    // 更新数量
+    countSpan.textContent = '(' + favorites.length + '件商品)';
+    
+    if (favorites.length === 0) {
+        container.innerHTML = 
+            '<div class="empty-favorites">' +
+                '<div class="empty-icon">&#9825;</div>' +
+                '<p>您还没有收藏任何商品</p>' +
+                '<a href="index.html" class="btn-go-shop">去逛逛</a>' +
+            '</div>';
+        return;
+    }
+    
+    var html = '';
+    for (var i = 0; i < favorites.length; i++) {
+        var item = favorites[i];
+        html += 
+            '<div class="favorite-item" data-id="' + item.id + '">' +
+                '<div class="item-img">' +
+                    '<a href="商品介绍.html"><img src="' + (item.image || 'images/shopImg.jpg') + '" alt="' + item.name + '"></a>' +
+                '</div>' +
+                '<div class="item-name">' +
+                    '<a href="商品介绍.html">' + item.name + '</a>' +
+                '</div>' +
+                '<div class="item-price">' + item.price + '</div>' +
+                '<div class="item-actions">' +
+                    '<a href="商品介绍.html" class="btn-view">查看详情</a>' +
+                    '<button class="btn-remove" onclick="removeFavoriteItem(\'' + item.id + '\')">取消收藏</button>' +
+                '</div>' +
+            '</div>';
+    }
+    container.innerHTML = html;
+}
+
+function removeFavoriteItem(productId) {
+    if (confirm('确定要取消收藏该商品吗？')) {
+        if (window.Favorites) {
+            window.Favorites.removeFavorite(productId);
+            renderFavorites();
+        }
+    }
+}
+</script>
+</body>
+</html>

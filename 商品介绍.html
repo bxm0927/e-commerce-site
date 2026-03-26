@@ -19,7 +19,7 @@
 				<a href="#" class="collection">收藏慕课</a>
 			</div>
 			<div class="rightArea">
-				欢迎来到慕课网！<a href="#">[登录]</a><a href="#">[免费注册]</a>
+				欢迎来到慕课网！<a href="#">[登录]</a><a href="#">[免费注册]</a><a href="我的收藏.html">[我的收藏]</a>
 			</div>
 		</div>
 	</div>
@@ -231,6 +231,11 @@
 					<span class="line"></span>
 					<a href="#" class="buy_btn"></a>
 				</div>
+				<div class="des_favorite">
+					<button id="detailFavoriteBtn" class="detail-favorite-btn" data-product-id="ipad_mini_001" data-product-name="Apple 苹果 iPad mini 16G wifi版" data-product-price="999.00" data-product-image="images/des_big.jpg">
+						<span class="heart-icon">&#9825;</span> 收藏商品
+					</button>
+				</div>
 				<div class="notes">
 					注意：此商品可提供普通发票，不提供增值税发票。
 				</div>
@@ -405,5 +410,40 @@
 	<p>Copyright &copy; 2006 - 2014 慕课版权所有&nbsp;&nbsp;&nbsp;京ICP备09037834号&nbsp;&nbsp;&nbsp;京ICP证B1034-8373号&nbsp;&nbsp;&nbsp;某市公安局XX分局备案编号：123456789123</p>
 	<p class="web"><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a><a href="#"><img src="images/webLogo.jpg" alt="logo"></a></p>
 </div>
+<script src="js/favorites.js"></script>
+<script>
+// 商品详情页收藏功能
+document.addEventListener('DOMContentLoaded', function() {
+    var favBtn = document.getElementById('detailFavoriteBtn');
+    if (favBtn && window.Favorites) {
+        var productId = favBtn.getAttribute('data-product-id');
+        var product = {
+            id: productId,
+            name: favBtn.getAttribute('data-product-name'),
+            price: favBtn.getAttribute('data-product-price'),
+            image: favBtn.getAttribute('data-product-image')
+        };
+        
+        // 初始化按钮状态
+        function updateBtnState() {
+            var isFav = window.Favorites.isFavorite(productId);
+            if (isFav) {
+                favBtn.innerHTML = '<span class="heart-icon">&#10084;</span> 已收藏';
+                favBtn.classList.add('favorited');
+            } else {
+                favBtn.innerHTML = '<span class="heart-icon">&#9825;</span> 收藏商品';
+                favBtn.classList.remove('favorited');
+            }
+        }
+        
+        updateBtnState();
+        
+        favBtn.addEventListener('click', function() {
+            window.Favorites.toggleFavorite(product);
+            updateBtnState();
+        });
+    }
+});
+</script>
 </body>
 </html>
