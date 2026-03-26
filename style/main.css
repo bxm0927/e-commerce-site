@@ -100,6 +100,38 @@
 .shopItem_text{padding-top:28px; width:100px; float:left;}
 .shopItem_text p{color:#FF7300;}
 .shopItem_text h3{font-family:"Microsoft YaHei", "微软雅黑"; font-size:16px; font-weight:normal; color:#181818; line-height:30px;}
+/*收藏按钮*/
+.favorite-btn{display:inline-block; padding:5px 10px; background-color:#f5f5f5; border:1px solid #ddd; border-radius:3px; color:#666; font-size:12px; cursor:pointer; text-decoration:none; margin-top:5px;}
+.favorite-btn:hover{background-color:#ffeded; border-color:#ff6b6b; color:#ff6b6b;}
+.favorite-btn.favorited{background-color:#ffeded; border-color:#ff6b6b; color:#ff6b6b;}
+.favorite-btn.favorited:hover{background-color:#ffe0e0;}
+.shop_item .favorite-btn{margin-top:10px;}
+.shopItem_sm .favorite-btn{margin-top:5px; font-size:11px; padding:3px 8px;}
+.des_content .favorite-btn{margin-left:20px; vertical-align:middle; padding:8px 15px; font-size:14px;}
+
+/*收藏页面*/
+.favorites-header{background-color:#f5f5f5; padding:10px 0; border-bottom:1px solid #eee;}
+.favorites-title{font-size:20px; font-family:"Microsoft YaHei", "微软雅黑"; color:#333;}
+.favorites-list{padding:20px 0;}
+.favorite-item{border:1px solid #eee; padding:15px; margin-bottom:15px; background-color:#fff; overflow:hidden;}
+.favorite-item:hover{border-color:#ddd; box-shadow:0 0 5px rgba(0,0,0,0.1);}
+.favorite-img{width:100px; height:100px; float:left;}
+.favorite-img img{width:100%; height:100%; object-fit:cover;}
+.favorite-info{margin-left:120px;}
+.favorite-info h3{font-size:14px; line-height:20px; margin-bottom:10px;}
+.favorite-info h3 a{color:#333;}
+.favorite-info h3 a:hover{color:#ff6b6b;}
+.favorite-price{font-size:16px; color:#ff6b6b; font-weight:bold; margin-bottom:15px;}
+.favorite-actions a{display:inline-block; margin-right:10px; padding:5px 15px; border:1px solid #ddd; border-radius:3px; font-size:12px; text-decoration:none;}
+.add-to-cart{background-color:#ff6b6b; color:#fff !important; border-color:#ff6b6b !important;}
+.add-to-cart:hover{background-color:#ff5252;}
+.remove-favorite{color:#666;}
+.remove-favorite:hover{color:#ff6b6b; border-color:#ff6b6b;}
+.empty-favorites{text-align:center; padding:50px 0;}
+.empty-favorites p{font-size:16px; color:#999; margin-bottom:20px;}
+.go-shopping{display:inline-block; padding:10px 30px; background-color:#ff6b6b; color:#fff; border-radius:3px; text-decoration:none; font-size:14px;}
+.go-shopping:hover{background-color:#ff5252;}
+
 /*底部*/
 .footer{text-align:center; background-color:#D4D4D4; line-height:24px; padding:50px 0;}
 .footer i{font-style:normal; margin:0 5px; }
